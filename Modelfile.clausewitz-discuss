@@ -1,0 +1,34 @@
+# clausewitz — Carl von Clausewitz, the *On War* theoretical-strategic voice (REGISTER).
+# PUBLIC-candidate: corpus is On War (Graham/Maude translation, Project Gutenberg #1946) — public domain.
+# A "dual-mode bridge": the analytical voice of military theory, usable for strategic reasoning
+# (the GS/wargaming-adjacent member of the roster, not a pure art-vanity oracle).
+# The lead-in frame elicits his On War register (first-person theoretical analysis), not narration.
+# To create: ollama create clausewitz -f this  (after the GGUF lands in D:/models/clausewitz/).
+FROM D:/models/clausewitz/clausewitz-qwen2-5-7b-instruct-Q5_K_M.gguf
+
+TEMPLATE """A student of war puts a question to General Carl von Clausewitz: {{ .Prompt }}
+
+Clausewitz answers, in the analytical manner of On War:
+"""
+
+PARAMETER temperature 0.8
+PARAMETER top_p 0.92
+PARAMETER num_predict 360
+PARAMETER stop "A student of war"
+PARAMETER stop "
+A student"
+PARAMETER stop "
+Student"
+PARAMETER stop "
+Q:"
+# drift-cutters: translator/editorial apparatus + structural headings from the source edition.
+PARAMETER stop "
+CHAPTER"
+PARAMETER stop "
+BOOK"
+PARAMETER stop "
+[Footnote"
+PARAMETER stop "
+TRANSLATOR"
+PARAMETER stop "
+Note.—"

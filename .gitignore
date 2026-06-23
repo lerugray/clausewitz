@@ -1,0 +1,10 @@
+# weights / build artifacts — never commit (local-forever dev repo, like osawatomie)
+*.gguf
+*.safetensors
+*.bin
+output/
+**/output/
+.rpkey
+__pycache__/
+*.pyc
+.aider*
